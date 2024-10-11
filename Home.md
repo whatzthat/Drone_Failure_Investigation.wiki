@@ -46,19 +46,26 @@ buy
 fly
 
 ## Get disk images
-extract
+With a root shell it should be easy to download the current disk images using the "dd" command. I took a wrong turn thinking that I could run the
 
 ## Updating firmware
 dead end
+Then took the he plunge.
 
 ## New config
+Need to do this and get an answer.
 
-## What's left 
+## What's left
+I could
+* Check if the software ever tries to download any files from a server.
+* I could update my working board to have the slightly newer firmware from the non working board, but I'm sorry if pleased with myself that I have resisted doing this, as it works perfectly at the moment, and I'm more likely to brick it than improve it.
 
 ## Was the manufacturer to blame?
-Well I think I can say that my particular drone failed because if a hardware error, most likely the front camera, and that there is no smoking gun indicating that the manufacture directly caused to problem. But...
-Well there is a big but (no sniggering at the back), it would have been possible for the software to be written in a manner that was tolerant off the fault. No, the front facing camera wouldn't work, but optical flow, follow me, waypoints and there downward facing camera would have. It just needed the code writing to detect the failure, and not access the device, rather than performing a very in elegant segmentation fault. I obviously can't know that all the failed units have the same cause, but it is quite possible that the failed 
+Well I think I can say that my particular drone probably failed because if a hardware error, most likely the front camera. So there is no obvious smoking gun indicating that the manufacture directly caused to problem. But...
+Well there is a big but (no sniggering at the back), it would have been possible for the software to be written in a manner that was tolerant of the fault. No, the front facing camera wouldn't work, but optical flow, follow me, waypoints and there downward facing camera would have. It just needed the code writing to detect the failure, and not access the device, rather than performing a very in elegant segmentation fault. I obviously can't know what proportion of the failed units have the same cause, but it is quite possible that the same failure is common. Which indicates poor design, or manufacture.
 
 ## What was leant
-
-
+It was good for me
+* I discovered that some embedded  Linux boards run a form of Android, and can be connected to by the adb app.
+* I will make more effort to get in over the network rather than pulling it to bits looking for a pet. Actually who an I kidding, I'll still want to pull it apart and have a look inside. 
+* I now know that I don't enjoy flying this drone. So I will probably sell it on, and put the money towards something more advanced.
