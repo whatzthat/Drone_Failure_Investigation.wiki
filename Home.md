@@ -1,17 +1,18 @@
 # HolyStone HS175D Connection Investigation And Fun.
 
 ## Objectives
-* Look into why there are so many people can't connect their mobile device to a HS175D drone, and investigate if it has been caused by updated software/firmware.
+* There are many people who can't connect their mobile device to a HolyStone HS175D drone, see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
 * Learn something about current mass produces embedded systems along the way.
-* Make the info available.  Owners of the specific device might find the info useful, but hopefully it will describe lots of steps that can be applied to many other embedded devices.
+* Make the info available.  Owners of the specific device might find the info useful. Hopefully it will describe lots of steps that can be applied to many other embedded devices.
 * Have fun.  This is a hobby, there is no point if its not fun.
 * Maybe fix a drone.
 
 ## Introduction
-I’ve been on the hunt for an affordable GPS drone and recently came across the HolyStone HS175D. On paper, the specs looked promising, and the second-hand prices were pretty tempting. 
-As I dug deeper into reviews, I noticed a common complaint popping up, people just couldn’t get their phones to connect to the drone. Sure, some issues were due to needing a phone capable of a 5GHz connection or forgetting to turn off mobile data, but a lot of users weren’t making those mistakes. Some even said their phones used to connect, but now they didn’t.
-That’s when I started wondering: Could there be something bigger going on here? With so many complaints, could the manufacturer have pushed a software or firmware update that unintentionally bricked these drones for users? I wanted to if I could prove that the manufacturer was to blame.  Yes I know that is biased and not objective, but it was what drove me to look further. 
+I’ve been in the market for an affordable GPS drone and stumbled across the HolyStone HS175D. On paper, the specs looked decent, and the second-hand prices were pretty tempting (suspicious).
 
+As I started digging through reviews, a recurring issue kept popping up—people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
+
+That got me thinking: could there be something bigger going on? With so many people reporting the same issue, could a software or firmware update from the manufacturer have bricked these drones? I was intrigued to see if I show that it was the manufacturer’s fault. Yes, I know that’s not exactly an objective approach, but hey, it’s what drove me to dig deeper. 
 
 ## Description of the device
 This is a small sub 250g quadcopter with GPS and optical flow for stability, 4 brushless motors for power and a 4k image sensor, but maybe not 4k video. Like many budget drones, this model uses one RF link (in this case 2.4GHz) between the controller and the drone for basic control, and a separate (5GHz) link to your phone for an app to do things like things like video streaming and more advanced control features. 
