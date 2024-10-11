@@ -25,9 +25,10 @@ Following the suggesting that it might be linked to the phone app, I spent an en
 ## Firmware
 Neither Holy Stone nor Syma had any firmware files available on their websites, which led me to believe they don’t typically update the firmware. After scouring the internet, I couldn’t find any firmware updates at all.  If a firmware update did exist, it would either have to be downloaded from a server or be embedded in the app itself. 
 I had thought about firing up Wireshark to see if the app was connecting to any servers for updates, but I never quite got around to it, also that app is clearly designed to work disconnected from the internet, and so wouldn't expect to be able to download new firmware. 
-Instead, I decided to dig into a couple of versions of the app, pulling them apart to see if there were any files that looked like firmware patches. But after all that effort, I came up empty. It started feeling like the software side of things was a dead end.
+Instead, I decided to dig into a couple of versions of the app, pulling them apart to see if there were any files that looked like firmware patches. But after all that effort, I came up empty. It started feeling like the software side of things was a dead end. But what about the drone itself, could I get any information from that?
 
 ## Network interfaces
+Scan
 
 ## Getting a root console
 
