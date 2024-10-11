@@ -8,16 +8,22 @@
 * Maybe fix a drone.
 
 ## Introduction
-I’ve been on the hunt for an affordable GPS drone and recently came across the HolyStone HS175D. On paper, the specs looked promising, and the second-hand prices were pretty tempting. Like many budget drones, this model uses one RF link between the controller and the drone for basic control, and a separate link to your phone for things like video streaming and more advanced features.
+I’ve been on the hunt for an affordable GPS drone and recently came across the HolyStone HS175D. On paper, the specs looked promising, and the second-hand prices were pretty tempting. 
 As I dug deeper into reviews, I noticed a common complaint popping up, people just couldn’t get their phones to connect to the drone. Sure, some issues were due to needing a phone capable of a 5GHz connection or forgetting to turn off mobile data, but a lot of users weren’t making those mistakes. Some even said their phones used to connect, but now they didn’t.
 That’s when I started wondering: Could there be something bigger going on here? With so many complaints, could the manufacturer have pushed a software or firmware update that unintentionally bricked these drones for users? I wanted to if I could prove that the manufacturer was to blame.  Yes I know that is biased and not objective, but it was what drove me to look further. 
 
+
+## Description of the device
+This is a small sub 250g quadcopter with GPS and optical flow for stability, 4 brushless motors for power and a 4k image sensor, but maybe not 4k video. Like many budget drones, this model uses one RF link (in this case 2.4GHz) between the controller and the drone for basic control, and a separate (5GHz) link to your phone for an app to do things like things like video streaming and more advanced control features. 
+The HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names, but I have worked out that Syma are probably the actual manufacturer.
+It has a micro SD card slot, to provide storage for the pictures and videos. It sold in the UK for less than £200 new.
+
 ## The purchase
-I ended up finding a unit on eBay that was listed as "working well but with a connection problem," and the price was low enough to make it worth buying for some investigative fun. When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5G access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
+To get started I needed a device that exhibited the fault. I  ended up finding a unit on eBay that was listed as "working well but with a connection problem," and the price was low enough to make it worth buying for some investigative fun. When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5GHz access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
 
 ## What the internet says
 So, what was going on? Some people suggested the issue was tied to different versions of the app, while others thought it might have been caused by a firmware update.
-As it turns out, Holy Stone probably doesn’t even make the drone. After a bit more digging, I realised the HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names. 
+As it turns out, Holy Stone probably doesn’t even make the drone. After a bit more digging, 
 
 ## Software
 Following the suggesting that it might be linked to the phone app, I spent an entire evening downloading older versions from sketchy websites I’d rather not revisit, testing them one by one.  I tried both the Holy Stone apps and the Syma apps. And at the end of it - nothing.  They all failed.
@@ -28,9 +34,12 @@ I had thought about firing up Wireshark to see if the app was connecting to any 
 Instead, I decided to dig into a couple of versions of the app, pulling them apart to see if there were any files that looked like firmware patches. But after all that effort, I came up empty. It started feeling like the software side of things was a dead end. But what about the drone itself, could I get any information from that?
 
 ## Network interfaces
-Scan
+Connecting into the 
+
 
 ## Getting a root console
+I switched the serial converter over to the wires connected to the main control board—two were clearly power, but the other two looked like they could be serial. And this time, it actually came to life! The output was a mix of binary characters, but there were a few readable strings in there too, suggesting the WiFi had started up and finished its initialisation. Nothing I didn’t already know, though. The total silence that followed made me think these messages were coming from the WiFi module, and it should’ve handed over control to the main board at that point. Still, at least I’d managed to get some response and confirmed my serial converter was doing its job.
+
 
 ## Working hardware
 buy
