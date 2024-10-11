@@ -43,10 +43,12 @@ I switched the serial converter over to the wires connected to the main control 
 
 ## Working hardware
 buy
-fly
+With the replacement camera board in the drone and some careful reassembly I was able to run it up and connect in.  Incidentally I could now test both the Holy Stone app and the Syma, app. I preferred the Syma app, but there wasn't a lot in it.
+The drone flies as it supposed to do, but I prefer my old DJI Phantom 3 Advanced that I have been using for some time.  This device is lighter and I can fly it safely closer to people by the camera isn't stabilised and the image quality is no where near as good. 
 
 ## Get disk images
-With a root shell it should be easy to download the current disk images using the "dd" command. I took a wrong turn thinking that I could run the
+With a root shell it should be easy to download the current disk images using the "dd" command. I took a wrong turn thinking that I could run adb shell with the command directly from windows and pipe the output into a file on my laptop.  The command appeared to work, but there must be some ascii translation going on, maybe just the carriage returns, as the resultant file would not read as a squashfs file system.
+The right answer was to put in the SD card before booting.  This gets mounted to /mnt, and then you can download the partitions with the command dd if=/dev/mtd???x > /mnt/mtd???x.bin.  This worked just fine and the files could be opened on another Linux machine.
 
 ## Updating firmware
 dead end
