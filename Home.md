@@ -56,6 +56,8 @@ dead end
 ## What's left 
 
 ## Was the manufacturer to blame?
+Well I think I can say that my particular drone failed because if a hardware error, most likely the front camera, and that there is no smoking gun indicating that the manufacture directly caused to problem. But...
+Well there is a big but (no sniggering at the back), it would have been possible for the software to be written in a manner that was tolerant off the fault. No, the front facing camera wouldn't work, but optical flow, follow me, waypoints and there downward facing camera would have. It just needed the code writing to detect the failure, and not access the device, rather than performing a very in elegant segmentation fault. I obviously can't know that all the failed units have the same cause, but it is quite possible that the failed 
 
 ## What was leant
 
