@@ -31,4 +31,22 @@ Instead, I decided to dig into a couple of versions of the app, pulling them apa
 
 ## Getting a root console
 
+## Working hardware
+buy
+fly
+
+## Get disk images
+extract
+
+## Updating firmware
+dead end
+
+## New config
+
+## What's left 
+
+## Was the manufacturer to blame?
+
+## What was leant
+
 
