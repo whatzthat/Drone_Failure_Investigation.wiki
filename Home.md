@@ -16,7 +16,7 @@ That’s when I started wondering: Could there be something bigger going on here
 ## Description of the device
 This is a small sub 250g quadcopter with GPS and optical flow for stability, 4 brushless motors for power and a 4k image sensor, but maybe not 4k video. Like many budget drones, this model uses one RF link (in this case 2.4GHz) between the controller and the drone for basic control, and a separate (5GHz) link to your phone for an app to do things like things like video streaming and more advanced control features. 
 The HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names, but I have worked out that Syma are probably the actual manufacturer.
-It has a micro SD card slot, to provide storage for the pictures and videos. It sold in the UK for less than £200 new.
+It has a micro SD card slot, to provide storage for the pictures and videos, and it sold in the UK for less than £200 new.
 
 ## The purchase
 To get started I needed a device that exhibited the fault. I  ended up finding a unit on eBay that was listed as "working well but with a connection problem," and the price was low enough to make it worth buying for some investigative fun. When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5GHz access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
