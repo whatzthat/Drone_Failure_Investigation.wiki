@@ -1,6 +1,6 @@
-# HolyStone HS175D Connection Investigation And Fun.
+# [HolyStone HS175D](https://www.holystone.com/en/Drones/Premium/HS175D.html) Connection Investigation And Fun.
 
-This record of my work looking into a connection fault is probably has missing bits.  Some are to make it easier to follow, but I'm sure there must be some useful ones.  One of my problems is that the time I get to do this stuff is often in very small chunks, so I try something for a few minutes and then have to put it down till the next evening, but that just the way it is when you have responsibilities in the real world.  However it does make recording all of the right and the wrong steps pretty tricky (must try harder).
+![HS175D_1](https://github.com/user-attachments/assets/a7d0c081-7368-4290-8a76-eac1ff62c21a)
 
 ## Objectives
 * There are many people who [can't connect their mobile device to a HolyStone HS175D drone](Evidence_of_connection_problems), see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
@@ -11,7 +11,7 @@ This record of my work looking into a connection fault is probably has missing b
 
 ## Introduction
 I was looking at affordable GPS drones and stumbled across the HolyStone HS175D. On paper, the specs looked decent, and there were a number of them going on Ebay at pretty good prices.
-![serial console](https://github.com/user-attachments/assets/66473a98-c03e-429e-ae93-53fb80d648ab)
+
 
 
 As I started digging through the Ebay adds and online reviews, a recurring issue kept popping up, people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
@@ -46,7 +46,7 @@ Connecting into the
 We have all seen it.  On many embedded boards there is a console, and often it literally has the pins labelled Tx and Rx.  So what is a person to do,  I had to get to the board that the phone was trying to connect to.  These small drones are, well small, and the screws are very small.  In this case there were a dozen just holding the top shell on and each pair was different.  I decided to watch a [YouTube video](https://www.youtube.com/watch?v=F7NPY3tQ42U), where an HS175D was being dissembled, because it is always easier after watching someone else.  I found that I didn't have to do all the steps in the video.  Most notably, i didn't de-solder all of the arms to get to the lower parts, I just tucked then out of the way, and made sure I didn't pull too hard on the cables.
 
 When I got the camera board off and lifted the metal screening I could see a pair of Tx and Rx pads.  Out came a serial to USB adapter, set to 3.3v and I soldered on two thin wires to the pads, booted the board and ... nothing. I tried all of the common baud rates and still nothing.  Sadly this was not going to be the way in on this board.  Maybe there was another pad that needed pulling high or low to make it work, but actually I tried most of those as well.
-
+![serial console](https://github.com/user-attachments/assets/8229bc0e-d6c0-4f10-96ea-92eec502f2b3)
 
 I switched the serial converter over to the wires that connect the camera board to the main control board.  On this 4 way connector, two are clearly power, but the other two looked like they could be serial. And this time, it actually came to life! The output was a mix of binary characters, but there were a few readable strings in there too, suggesting the WiFi had started up and finished its initialisation. Nothing I didn’t already know, though. The total silence that followed made me think these messages were coming from the WiFi module, and it should’ve handed over control to the main board at that point. Still, at least I’d managed to get some response and confirmed my serial converter was doing its job.
 
@@ -110,3 +110,5 @@ It was an interesting journey, picking up a few new pointers for dealing with th
 * I now know that I don't enjoy flying this particular drone. So I will probably sell it on, and put the money towards another project.
 
 [Useful Links And Resources](Useful_Links_And_Resources)
+
+![serial console](https://github.com/user-attachments/assets/66473a98-c03e-429e-ae93-53fb80d648ab)
