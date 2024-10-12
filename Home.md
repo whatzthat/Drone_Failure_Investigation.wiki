@@ -67,8 +67,8 @@ I could
 Well I think I can say that my particular drone probably failed because if a hardware error, most likely the front camera. So there is no obvious smoking gun indicating that the manufacture directly caused to problem. But...
 Well there is a big but (no sniggering at the back), it would have been possible for the software to be written in a manner that was tolerant of the fault. No, the front facing camera wouldn't work, but optical flow, follow me, waypoints and there downward facing camera would have. It just needed the code writing to detect the failure, and not access the device, rather than performing a very in elegant segmentation fault. I obviously can't know what proportion of the failed units have the same cause, but it is quite possible that the same failure is common. Which indicates poor design, or manufacture.
 
-## What was leant
-It was good for me
-* I discovered that some embedded  Linux boards run a form of Android, and can be connected to by the adb app.
-* I will make more effort to get in over the network rather than pulling it to bits looking for a pet. Actually who an I kidding, I'll still want to pull it apart and have a look inside. 
-* I now know that I don't enjoy flying this drone. So I will probably sell it on, and put the money towards something more advanced.
+## What was learnt
+It was an interesting journey, picking up a few new pointers for dealing with this sort of embedded board, and applying a some analysis and diagnosis skills.
+* I discovered that some embedded  Linux boards run a form of Android, and can be accessed by the an app called adb.
+* I should make more effort to access a target over it network, rather than pulling it to bits. Actually who an I kidding, I'll still want to pull it apart and have a look inside. 
+* I now know that I don't enjoy flying this drone. So I will probably sell it on, and put the money towards another project.
