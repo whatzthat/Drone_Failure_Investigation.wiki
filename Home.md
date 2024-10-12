@@ -12,6 +12,10 @@ I’ve been in the market for an affordable GPS drone and stumbled across the Ho
 
 As I started digging through reviews, a recurring issue kept popping up—people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
 
+
+
+
+
 That got me thinking: could there be something bigger going on? With so many people reporting the same issue, could a software or firmware update from the manufacturer have bricked these drones? I was intrigued to see if I show that it was the manufacturer’s fault. Yes, I know that’s not exactly an objective approach, but hey, it’s what drove me to dig deeper. 
 
 ## Description of the device
@@ -72,3 +76,5 @@ It was an interesting journey, picking up a few new pointers for dealing with th
 * I discovered that some embedded  Linux boards run a form of Android, and can be accessed by the an app called adb.
 * I should make more effort to access a target over it network, rather than pulling it to bits. Actually who an I kidding, I'll still want to pull it apart and have a look inside. 
 * I now know that I don't enjoy flying this drone. So I will probably sell it on, and put the money towards another project.
+
+[Useful Links And Resources](Useful_Links_And_Resources)
