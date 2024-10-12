@@ -1,7 +1,7 @@
 # HolyStone HS175D Connection Investigation And Fun.
 
 ## Objectives
-* There are many people who can't connect their mobile device to a HolyStone HS175D drone, see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
+* There are many people who [can't connect their mobile device to a HolyStone HS175D drone](Evidence_of_connection_problems), see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
 * Learn something about current mass produces embedded systems along the way.
 * Make the info available.  Owners of the specific device might find the info useful. Hopefully it will describe lots of steps that can be applied to many other embedded devices.
 * Have fun.  This is a hobby, there is no point if its not fun.
