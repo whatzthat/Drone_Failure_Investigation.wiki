@@ -1,26 +1,24 @@
 # HolyStone HS175D Connection Investigation And Fun.
 
+This record of my work looking into a connection fault is probably has missing bits.  Some are to make it easier to follow, but I'm sure there must be some useful ones.  One of my problems is that the time I get to do this stuff is often in very small chunks, so I try something for a few minutes and then have to put it down till the next evening, but that just the way it is when you have responsibilities in the real world.  However it does make recording all of the right and the wrong steps pretty tricky (must try harder).
+
 ## Objectives
 * There are many people who [can't connect their mobile device to a HolyStone HS175D drone](Evidence_of_connection_problems), see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
 * Learn something about current mass produces embedded systems along the way.
 * Make the info available.  Owners of the specific device might find the info useful. Hopefully it will describe lots of steps that can be applied to many other embedded devices.
 * Have fun.  This is a hobby, there is no point if its not fun.
-* Maybe fix a drone.
+* Maybe fix and fly a drone.
 
 ## Introduction
-I’ve been in the market for an affordable GPS drone and stumbled across the HolyStone HS175D. On paper, the specs looked decent, and the second-hand prices were pretty tempting (suspicious).
+I was looking at affordable GPS drones and stumbled across the HolyStone HS175D. On paper, the specs looked decent, and there were a number of them going on Ebay at pretty good prices.
 
-As I started digging through reviews, a recurring issue kept popping up—people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
-
-
-
-
+As I started digging through the Ebay adds and online reviews, a recurring issue kept popping up, people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
 
 That got me thinking: could there be something bigger going on? With so many people reporting the same issue, could a software or firmware update from the manufacturer have bricked these drones? I was intrigued to see if I show that it was the manufacturer’s fault. Yes, I know that’s not exactly an objective approach, but hey, it’s what drove me to dig deeper. 
 
 ## Description of the device
-This is a small sub 250g quadcopter with GPS and optical flow for stability, 4 brushless motors for power and a 4k image sensor, but maybe not 4k video. Like many budget drones, this model uses one RF link (in this case 2.4GHz) between the controller and the drone for basic control, and a separate (5GHz) link to your phone for an app to do things like things like video streaming and more advanced control features. 
-The HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names, but I have worked out that Syma are probably the actual manufacturer.
+This is a small sub 250g quadcopter with GPS and optical flow for stability, 4 brushless motors for propulsion and a 4k image sensor, but maybe not 4k video. Like many budget drones, this model uses one RF link (in this case 2.4GHz) between the controller and the drone for basic control, and a separate link (5GHz) to your phone for an app to do things like things like video streaming and more advanced control features. 
+The HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names, but I think that Syma are probably the actual manufacturer.
 It has a micro SD card slot, to provide storage for the pictures and videos, and it sold in the UK for less than £200 new.
 
 ## The purchase
@@ -43,15 +41,20 @@ Connecting into the
 
 
 ## Getting a root console
-I switched the serial converter over to the wires connected to the main control board—two were clearly power, but the other two looked like they could be serial. And this time, it actually came to life! The output was a mix of binary characters, but there were a few readable strings in there too, suggesting the WiFi had started up and finished its initialisation. Nothing I didn’t already know, though. The total silence that followed made me think these messages were coming from the WiFi module, and it should’ve handed over control to the main board at that point. Still, at least I’d managed to get some response and confirmed my serial converter was doing its job.
+We have all seen it.  On many embedded boards there is a console, and often it literally has the pins labelled Tx and Rx.  So what is a person to do,  I had to get to the board that the phone was trying to connect to.  These small drones are, well small, and the screws are very small.  In this case there were a dozen just holding the top shell on and each pair was different.  I decided to watch a [YouTube video](https://www.youtube.com/watch?v=F7NPY3tQ42U), where an HS175D was being dissembled, because it is always easier after watching someone else.  I found that I didn't have to do all the steps in the video.  Most notably, i didn't de-solder all of the arms to get to the lower parts, I just tucked then out of the way, and made sure I didn't pull too hard on the cables.
+
+When I got the camera board off and lifted the metal screening I could see a pair of Tx and Rx pads.  Out came a serial to USB adapter, set to 3.3v and I soldered on two thin wires to the pads, booted the board and ... nothing. I tried all of the common baud rates and still nothing.  Sadly this was not going to be the way in on this board.  Maybe there was another pad that needed pulling high or low to make it work, but actually I tried most of those as well.
+
+I switched the serial converter over to the wires that connect the camera board to the main control board.  On this 4 way connector, two are clearly power, but the other two looked like they could be serial. And this time, it actually came to life! The output was a mix of binary characters, but there were a few readable strings in there too, suggesting the WiFi had started up and finished its initialisation. Nothing I didn’t already know, though. The total silence that followed made me think these messages were coming from the WiFi module, and it should’ve handed over control to the main board at that point. Still, at least I’d managed to get some response and confirmed my serial converter was doing its job.
 
 More internet research hit upon someone who had accessed a different drone via "adb" which I believe stands for Android Debugger.  The most striking part of this was that it used port 5555 which I had earlier seen was present on my board. 
 I dived in and installed the tools. [Instructions for installing Android Tools](https://help.esper.io/hc/en-us/articles/12657625935761-Installing-the-Android-Debug-Bridge-ADB-Tool#:~:text=Installing%20ADB%20on%20Windows,-Windows%20Mac&text=Step%201%3A%20Download%20the%20platform,%E2%80%9D%2C%20and%20then%20press%20enter.)
 I think I down loaded from [here](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) but I can't vouch for it in any way.
 
 I connected the laptop to the drone and ran
-> adb connect 192.168.100.1:5555
+> adb connect 192.168.100.1:5555 \
 > adb -s 192.168.100.1:5555 shell
+
 Magic. I was in.  Could it really be that easy.  The observant among you will have realised that I could have got in like this without ever opening up the device at all.  Literally just power it on.  I downloaded the the [File Tree](File_Tree) and an ["ls -lR"](ls_lr), and a few other files to poke at without having the board up and running.
 
 There was lots of useful stuff.  I could read the "/tmp/messages" which had logging from the current boot, and follow through the scripts that executed.  The messages file indicated that there had been a segmentation fault during boot.  A little more digging revealed that it was when an app called "img_trans" ran.  I could run the app directly from the command line, and that revealed the true problem.  One of the cameras was not available to the app.  It created a very strangely named file looking for setting, and then segmentation faulted.
