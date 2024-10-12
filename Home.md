@@ -11,6 +11,8 @@ This record of my work looking into a connection fault is probably has missing b
 
 ## Introduction
 I was looking at affordable GPS drones and stumbled across the HolyStone HS175D. On paper, the specs looked decent, and there were a number of them going on Ebay at pretty good prices.
+![serial console](https://github.com/user-attachments/assets/66473a98-c03e-429e-ae93-53fb80d648ab)
+
 
 As I started digging through the Ebay adds and online reviews, a recurring issue kept popping up, people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
 
