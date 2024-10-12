@@ -45,6 +45,7 @@ We have all seen it.  On many embedded boards there is a console, and often it l
 
 When I got the camera board off and lifted the metal screening I could see a pair of Tx and Rx pads.  Out came a serial to USB adapter, set to 3.3v and I soldered on two thin wires to the pads, booted the board and ... nothing. I tried all of the common baud rates and still nothing.  Sadly this was not going to be the way in on this board.  Maybe there was another pad that needed pulling high or low to make it work, but actually I tried most of those as well.
 
+
 I switched the serial converter over to the wires that connect the camera board to the main control board.  On this 4 way connector, two are clearly power, but the other two looked like they could be serial. And this time, it actually came to life! The output was a mix of binary characters, but there were a few readable strings in there too, suggesting the WiFi had started up and finished its initialisation. Nothing I didn’t already know, though. The total silence that followed made me think these messages were coming from the WiFi module, and it should’ve handed over control to the main board at that point. Still, at least I’d managed to get some response and confirmed my serial converter was doing its job.
 
 More internet research hit upon someone who had accessed a different drone via "adb" which I believe stands for Android Debugger.  The most striking part of this was that it used port 5555 which I had earlier seen was present on my board. 
