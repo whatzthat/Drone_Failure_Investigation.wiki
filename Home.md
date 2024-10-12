@@ -5,7 +5,8 @@
 ## Objectives
 * There are many people who [can't connect their mobile device to a HolyStone HS175D drone](Evidence_of_connection_problems), see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
 * Learn something about current mass produces embedded systems along the way.
-* Make the info available.  Owners of the specific device might find the info useful. Hopefully it will describe lots of steps that can be applied to many other embedded devices.
+* Make the info available that owners of an HS175D might find the info useful. 
+* Hopefully it will describe lots of steps that can be applied to many other embedded devices.
 * Have fun.  This is a hobby, there is no point if its not fun.
 * Maybe fix and fly a drone.
 
@@ -24,7 +25,7 @@ I said budget but the RRP is £189, so its not exactly as cheap as chips, but it
 The HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names, but I think that Syma are probably the actual manufacturer.
 
 ## The purchase
-To get started I needed a device that exhibited the fault. I  ended up finding a unit on eBay that was listed as "w tested and fly's fine but it's a Customer return as the customer 'couldn't get the drone it to connect to the app'" and the price was low enough to make it worth buying for some investigative fun. When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5GHz access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
+To get started I needed a device that exhibited the fault. I  ended up finding a unit on eBay that was listed as "tested and fly's fine but it's a Customer return as the customer 'couldn't get the drone it to connect to the app'" and the price was low enough to make it worth buying for some investigative fun. When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5GHz access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
 
 ## Software and Firmware
 So, what was going on? Some people suggested the issue was tied to different versions of the app, while others thought it might have been caused by a update from the manufacturer.
