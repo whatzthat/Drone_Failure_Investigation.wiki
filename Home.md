@@ -75,6 +75,7 @@ At this point I tried both the
 With a root shell it should be easy to download the current disk images using the "dd" command, but you do need enough space to store the image. I took a wrong turn thinking that I could run adb shell with the command directly from windows and pipe the output into a file on my laptop.  The command appeared to work, but there must be some ascii translation going on, maybe just the carriage returns, as the resultant file would not read as a squashfs file system.
 The right answer was to put in the SD card before booting.  This gets mounted to /mnt, and then you can download the partitions with the command 
 > dd if=/dev/mtdblock4 > /mnt/mtdblock4.bin  
+
 This worked just fine. I took a copy of all 6 partitions (0 to 5) but the sizes immediately told me it was partition 4 that had the good stuff as it was the largest.  The smaller partitions would be things like boot loaders and maybe some persistent parameters. mtdblock4.bin could be opened on a Linux machine using unsquashfs, Actually I used my normal windows laptop and WSL for most of the Linux stuff.
 
 Obviously this technique was repeated for the other camera board, and the images could be diffed.  Some partitions were identical, one only had a test date change, but mtdblock4.bin was different.  Expanding up both, I could see that there were a few more files on one, but not anything significant.  There were a small number of config changes, but the drivers all appeared to be the same.
