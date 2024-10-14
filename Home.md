@@ -3,7 +3,7 @@
 ![HS175D_1](https://github.com/user-attachments/assets/a7d0c081-7368-4290-8a76-eac1ff62c21a)
 
 ## Objectives
-* There are many people who [can't connect their mobile device to a HolyStone HS175D drone](Evidence_of_connection_problems), see if it is possible to understand why, and make sure that is wasn't a software/firmware update.
+* To see if it is possible to understand why so many people [can't connect their mobile device to a HolyStone HS175D drone](Evidence_of_connection_problems), and make sure that is wasn't a software/firmware update.
 * Learn something about current mass produces embedded systems along the way.
 * Make the info available that owners of an HS175D might find the info useful. 
 * Hopefully it will describe lots of steps that can be applied to many other embedded devices.
@@ -15,9 +15,9 @@ I was looking at affordable GPS drones and stumbled across the HolyStone HS175D.
 
 
 
-As I started digging through the Ebay adds and online reviews, a recurring issue kept popping up, people were having a problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
+As I started digging through the Ebay adds and online reviews, a recurring issue kept popping up, people were having problems trying to get their phones to connect to the drone. Now, some of this was down to needing a 5GHz capable phone or forgetting to turn off mobile data, but plenty of users weren’t making those mistakes. Some even said it used to work fine, then suddenly stopped.
 
-That got me thinking: could there be something bigger going on? With so many people reporting the same issue, could a software or firmware update from the manufacturer have bricked these drones? I was intrigued to see if I show that it was the manufacturer’s fault. Yes, I know that’s not exactly an objective approach, but hey, it’s what drove me to dig deeper. 
+That got me thinking: could there be something bigger going on? With so many people reporting the same issue, could a software or firmware update from the manufacturer have bricked these drones? I wanted to see if I could show that it was the manufacturer’s fault. Yes, I know that’s not exactly an objective approach, but hey, it’s what drove me to dig deeper. 
 
 ## Description of the device
 This is a small sub 250g quadcopter with GPS and optical flow for stability, 4 brushless motors for propulsion and a 4k image sensor, but maybe not 4k video. Like many budget drones, this model uses one RF link (in this case 2.4GHz) between the controller and the drone for basic control, and a separate link (5GHz) to your phone for an app to do things like things like video streaming and more advanced control features.  It has a micro SD card slot, to provide storage for the pictures and videos it records.
@@ -25,12 +25,14 @@ I said budget but the RRP is £189, so its not exactly as cheap as chips, but it
 The HS175D is nearly identical to the Syma X30Pro and maybe a few other models floating around under different names, but I think that Syma are probably the actual manufacturer.
 
 ## The purchase
-To get started I needed a device that exhibited the fault. I  ended up finding a unit on eBay that was listed as "tested and fly's fine but it's a Customer return as the customer 'couldn't get the drone it to connect to the app'" and the price was low enough to make it worth buying for some investigative fun. When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5GHz access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
+To get started I needed a device that exhibited the fault. I  ended up finding a unit on eBay that was listed as "tested and fly's fine but it's a Customer return as the customer 'couldn't get the drone it to connect to the app'" and the price was low enough to make it worth buying for some investigative fun, and if nothing else it was a pretty cheap drone with brushless motors. 
+
+When it arrived, the drone did exactly what the seller described. It flew just fine and responded to the controller, but no matter what I did, I couldn’t get the app to connect. Oddly enough, the 5GHz access point was there, and I could even connect my phone to it, but the app just wouldn’t recognize the connection.
 
 ## Software and Firmware
-So, what was going on? Some people suggested the issue was tied to different versions of the app, while others thought it might have been caused by a update from the manufacturer.
+So, what was going on? Some people suggested the issue was tied to different various updates of the application or maybe even the drone.
 
-Following the suggestion that it might be linked to the phone app, I spent an entire evening downloading older versions from sketchy websites I’d rather not revisit, testing them one by one.  I tried both the Holy Stone apps and the Syma apps. And at the end of it - nothing.  They all failed.
+Following the suggestion that it might be linked to the phone app, I spent an entire evening downloading older versions from sketchy websites I’d rather not visit, and testing them one by one.  I tried both the Holy Stone apps and the Syma apps. And at the end of it - nothing.  They all failed.
 
 Neither Holy Stone nor Syma had any firmware files available on their websites, which led me to believe they don’t typically update the firmware. After scouring the internet, I couldn’t find any firmware updates at all.  If a firmware update did exist, it would either have to be downloaded from a server or be embedded in the app itself. 
 I had thought about firing up Wireshark to see if the app was connecting to any servers for updates, but I never quite got around to it, also that app is clearly designed to work disconnected from the internet, and so wouldn't expect to be able to download new firmware. 
