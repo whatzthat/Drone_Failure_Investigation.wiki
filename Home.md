@@ -1,3 +1,22 @@
+
+***
+
+# UNDER CONSTRUCTION!! SHOULD BE COMPLETE BY OCT 21ST 2024
+
+***
+
+***
+
+***
+
+***
+
+***
+
+
+
+
+
 # [HolyStone HS175D](https://www.holystone.com/en/Drones/Premium/HS175D.html) Connection Investigation And Fun.
 
 ![HS175D_1](https://github.com/user-attachments/assets/a7d0c081-7368-4290-8a76-eac1ff62c21a)
